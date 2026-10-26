@@ -1,4 +1,4 @@
-// Landing page behavior: NYC clock, category filters, and featured-project search.
+// Landing page behavior: NYC clock and featured-project search.
 
 function startClock(el) {
   const format = new Intl.DateTimeFormat("en-US", {
@@ -14,16 +14,13 @@ function startClock(el) {
 
 function setupDirectory(root) {
   const cards = [...root.querySelectorAll("[data-cards] .card")]
-  const filterButtons = [...root.querySelectorAll(".line__btn[data-filter]")]
   const clearButton = root.querySelector("[data-clear]")
   const empty = root.querySelector("[data-empty]")
   const form = root.querySelector("[data-search]")
   const input = root.querySelector("[data-search-input]")
-  const state = { line: "all", query: "" }
+  const state = { query: "" }
 
   const matches = (card) => {
-    const lineOk = state.line === "all" || card.dataset.line === state.line
-    if (!lineOk) return false
     if (!state.query) return true
     const haystack = `${card.textContent} ${card.dataset.tags}`.toLowerCase()
     return state.query.split(/\s+/).every((term) => haystack.includes(term))
@@ -46,22 +43,10 @@ function setupDirectory(root) {
       }
     })
     empty.hidden = visible > 0
-    clearButton.hidden = state.line === "all" && !state.query
-    filterButtons.forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.filter === state.line))
-    })
+    clearButton.hidden = !state.query
   }
 
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.line = state.line === btn.dataset.filter ? "all" : btn.dataset.filter
-      render()
-      root.querySelector("#featured").scrollIntoView({ behavior: "smooth", block: "start" })
-    })
-  })
-
   clearButton.addEventListener("click", () => {
-    state.line = "all"
     state.query = ""
     input.value = ""
     render()
