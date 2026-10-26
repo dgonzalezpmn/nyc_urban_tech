@@ -1,0 +1,111 @@
+<% content_for :title, "Directory — NYC Urban Tech" %>
+<% content_for :head, render("shared/fonts") %>
+
+<div class="directory">
+  <%= render "shared/masthead" %>
+
+  <header class="directory__head">
+    <p class="eyebrow">Directory · <%= pluralize(@projects.size, "project") %></p>
+    <h1>All stops</h1>
+    <p class="directory__lede">Every urban tech project in the directory, from city agency tools to community-built networks.</p>
+  </header>
+
+  <div class="directory__body">
+    <%# Filters are stubbed: the controls render but don't narrow the list yet. %>
+    <aside class="filters" aria-labelledby="filters-title">
+      <div class="filters__head">
+        <h2 id="filters-title">Filter</h2>
+        <span class="filters__badge">Coming soon</span>
+      </div>
+
+      <div class="filters__group">
+        <label for="filter-q" class="filters__label">Search</label>
+        <input id="filter-q" type="search" class="filters__search" placeholder="Title or keyword" autocomplete="off">
+      </div>
+
+      <fieldset class="filters__group">
+        <legend class="filters__label">Line</legend>
+        <% [
+          [ "maps", "M", "Maps & GIS", "--c-maps", false ],
+          [ "sensors", "S", "Sensors", "--c-sensors", false ],
+          [ "transit", "T", "Transportation", "--c-transit", false ],
+          [ "zoning", "Z", "Zoning & Land Use", "--c-zoning", true ]
+        ].each do |value, letter, label, color, dark_text| %>
+          <label class="check">
+            <input type="checkbox" name="line[]" value="<%= value %>">
+            <span class="bullet bullet--xs<%= " bullet--dark-text" if dark_text %>" style="--line: var(<%= color %>)"><%= letter %></span>
+            <span><%= label %></span>
+          </label>
+        <% end %>
+      </fieldset>
+
+      <fieldset class="filters__group">
+        <legend class="filters__label">Borough</legend>
+        <div class="chips">
+          <% [ "Manhattan", "Brooklyn", "Queens", "The Bronx", "Staten Island", "Citywide" ].each do |borough| %>
+            <label class="chip">
+              <input type="checkbox" name="borough[]" value="<%= borough.parameterize %>">
+              <span><%= borough %></span>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <fieldset class="filters__group">
+        <legend class="filters__label">Built by</legend>
+        <% [ "City agency", "Community", "Academic", "Commercial" ].each do |kind| %>
+          <label class="check">
+            <input type="checkbox" name="kind[]" value="<%= kind.parameterize %>">
+            <span><%= kind %></span>
+          </label>
+        <% end %>
+      </fieldset>
+
+      <div class="filters__group">
+        <label class="toggle">
+          <input type="checkbox" name="open_source">
+          <span class="toggle__track" aria-hidden="true"></span>
+          <span>Open source only</span>
+        </label>
+      </div>
+
+      <p class="filters__note">These filters are a preview and don't change the list yet.</p>
+    </aside>
+
+    <section class="results" aria-label="Projects">
+      <div class="results__bar">
+        <span class="results__count">Showing <%= @projects.size %> of <%= @projects.size %></span>
+        <label class="results__sort">
+          <span>Sort</span>
+          <select>
+            <option>A–Z</option>
+            <option>Recently added</option>
+          </select>
+        </label>
+      </div>
+
+      <ol class="board">
+        <% @projects.each_with_index do |project, i| %>
+          <li class="board__row" style="--i: <%= [ i, 12 ].min %>">
+            <span class="board__num" aria-hidden="true"><%= format("%02d", i + 1) %></span>
+            <div class="board__main">
+              <h3 class="board__title">
+                <%= link_to project[:title], project[:project_site], target: "_blank", rel: "noopener" %>
+              </h3>
+              <p class="board__desc"><%= project[:description] %></p>
+            </div>
+            <div class="board__links">
+              <%= link_to "#{display_host(project[:project_site])} ↗", project[:project_site],
+                    class: "board__site", target: "_blank", rel: "noopener" %>
+              <% if project[:source_code].present? %>
+                <%= link_to "Source", project[:source_code], class: "board__source", target: "_blank", rel: "noopener" %>
+              <% end %>
+            </div>
+          </li>
+        <% end %>
+      </ol>
+    </section>
+  </div>
+
+  <%= render "shared/footer" %>
+</div>

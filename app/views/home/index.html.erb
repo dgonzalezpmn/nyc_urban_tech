@@ -1,22 +1,8 @@
 <% content_for :title, "NYC Urban Tech — A directory of software for the five boroughs" %>
-<% content_for :head do %>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
-<% end %>
+<% content_for :head, render("shared/fonts") %>
 
 <div class="landing">
-  <header class="masthead">
-    <a class="wordmark" href="/">
-      <span class="bullet bullet--ink">N</span>
-      <span>NYC Urban Tech</span>
-    </a>
-    <nav class="masthead__nav" aria-label="Primary">
-      <a href="#lines">Categories</a>
-      <a href="#featured">Featured</a>
-      <a href="#submit" class="masthead__cta">Submit a project</a>
-    </nav>
-  </header>
+  <%= render "shared/masthead" %>
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__grid" aria-hidden="true">
@@ -151,6 +137,7 @@
       </li>
     </ul>
     <p class="cards__empty" data-empty hidden>No stops match. Try another search, or <a href="#submit">add the project yourself</a>.</p>
+    <p class="featured__more"><%= link_to "Browse the full directory →", projects_path %></p>
   </section>
 
   <section id="submit" class="submit" aria-labelledby="submit-title">
@@ -161,8 +148,5 @@
     </div>
   </section>
 
-  <footer class="footer">
-    <span>NYC Urban Tech</span>
-    <span>Manhattan · Brooklyn · Queens · The Bronx · Staten Island</span>
-  </footer>
+  <%= render "shared/footer" %>
 </div>

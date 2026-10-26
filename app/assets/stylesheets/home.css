@@ -35,7 +35,8 @@ body {
 }
 
 /* paper grain */
-.landing::before {
+.landing::before,
+.directory::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -495,3 +496,11 @@ body {
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+.featured__more { margin: 2rem 0 0; }
+.featured__more a {
+  color: var(--c-zoning);
+  font-weight: 700;
+  text-decoration: none;
+}
+.featured__more a:hover { text-decoration: underline; text-underline-offset: 4px; }
