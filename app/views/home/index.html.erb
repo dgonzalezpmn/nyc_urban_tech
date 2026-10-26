@@ -1,0 +1,168 @@
+<% content_for :title, "NYC Urban Tech — A directory of software for the five boroughs" %>
+<% content_for :head do %>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+<% end %>
+
+<div class="landing">
+  <header class="masthead">
+    <a class="wordmark" href="/">
+      <span class="bullet bullet--ink">N</span>
+      <span>NYC Urban Tech</span>
+    </a>
+    <nav class="masthead__nav" aria-label="Primary">
+      <a href="#lines">Categories</a>
+      <a href="#featured">Featured</a>
+      <a href="#submit" class="masthead__cta">Submit a project</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__grid" aria-hidden="true">
+      <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="blocks" width="40" height="16" patternUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="34" height="11" class="block"/>
+          </pattern>
+        </defs>
+        <g transform="rotate(29 400 400)">
+          <rect x="-400" y="-400" width="1600" height="1600" fill="url(#blocks)"/>
+          <line x1="-400" y1="400" x2="1200" y2="400" class="avenue"/>
+          <line x1="300" y1="-400" x2="300" y2="1200" class="avenue avenue--broadway"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero__meta" aria-hidden="true">
+      <span>40.7128° N</span>
+      <span>74.0060° W</span>
+      <span class="hero__clock" data-clock>--:--</span>
+    </div>
+
+    <div class="hero__content">
+      <p class="eyebrow reveal" style="--d: 0">Directory · Five boroughs · Open source &amp; civic</p>
+      <h1 id="hero-title" class="hero__title">
+        <span class="reveal" style="--d: 1">The software</span>
+        <span class="reveal" style="--d: 2">running under</span>
+        <span class="reveal hero__title--accent" style="--d: 3">New York.</span>
+      </h1>
+      <p class="hero__lede reveal" style="--d: 4">
+        Maps, sensors, routing algorithms and zoning search engines, all in one directory of urban tech projects built for New York City.
+      </p>
+
+      <form class="search reveal" style="--d: 5" role="search" data-search>
+        <label for="q" class="visually-hidden">Search projects</label>
+        <span class="search__prompt" aria-hidden="true">→</span>
+        <input id="q" name="q" type="search" autocomplete="off"
+               placeholder="Search “flood sensors”, “GTFS”, “zoning”…" data-search-input>
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="lines" class="lines" aria-labelledby="lines-title">
+    <div class="section-head">
+      <h2 id="lines-title">Pick a line</h2>
+      <p>Every project in the directory runs on at least one of these lines.</p>
+    </div>
+
+    <ol class="lines__list">
+      <li class="line" style="--line: var(--c-maps)">
+        <button type="button" class="line__btn" data-filter="maps">
+          <span class="bullet">M</span>
+          <span class="line__name">Maps &amp; GIS</span>
+          <span class="line__desc">Leaflet, Mapbox, tile servers, spatial analysis.</span>
+          <span class="line__stops" aria-hidden="true"></span>
+        </button>
+      </li>
+      <li class="line" style="--line: var(--c-sensors)">
+        <button type="button" class="line__btn" data-filter="sensors">
+          <span class="bullet">S</span>
+          <span class="line__name">Sensors</span>
+          <span class="line__desc">Air, noise and flood sensors deployed on city streets.</span>
+          <span class="line__stops" aria-hidden="true"></span>
+        </button>
+      </li>
+      <li class="line" style="--line: var(--c-transit)">
+        <button type="button" class="line__btn" data-filter="transit">
+          <span class="bullet">T</span>
+          <span class="line__name">Transportation</span>
+          <span class="line__desc">Routing, real-time feeds, bike and bus networks.</span>
+          <span class="line__stops" aria-hidden="true"></span>
+        </button>
+      </li>
+      <li class="line" style="--line: var(--c-zoning)">
+        <button type="button" class="line__btn" data-filter="zoning">
+          <span class="bullet bullet--dark-text">Z</span>
+          <span class="line__name">Zoning &amp; Land Use</span>
+          <span class="line__desc">Search engines for regulations, lots and permits.</span>
+          <span class="line__stops" aria-hidden="true"></span>
+        </button>
+      </li>
+    </ol>
+  </section>
+
+  <section id="featured" class="featured" aria-labelledby="featured-title">
+    <div class="section-head">
+      <h2 id="featured-title">Now arriving</h2>
+      <p>
+        A few projects to start with.
+        <button type="button" class="link-btn" data-filter="all" hidden data-clear>Show all</button>
+      </p>
+    </div>
+
+    <ul class="cards" data-cards>
+      <li class="card" data-line="zoning" data-tags="zoning land use map planning lots">
+        <span class="bullet bullet--sm bullet--dark-text" style="--line: var(--c-zoning)">Z</span>
+        <h3>ZoLa</h3>
+        <p>NYC Planning's Zoning &amp; Land Use map. Look up zoning districts and lot details for any parcel in the city.</p>
+        <span class="card__meta">NYC Dept. of City Planning</span>
+      </li>
+      <li class="card" data-line="sensors" data-tags="flood sensors climate water street">
+        <span class="bullet bullet--sm" style="--line: var(--c-sensors)">S</span>
+        <h3>FloodNet</h3>
+        <p>A network of low-cost street flood sensors that reports flooding in real time across the boroughs.</p>
+        <span class="card__meta">Research &amp; community partners</span>
+      </li>
+      <li class="card" data-line="transit" data-tags="gtfs realtime subway bus feeds transit mta">
+        <span class="bullet bullet--sm" style="--line: var(--c-transit)">T</span>
+        <h3>MTA Real-Time Feeds</h3>
+        <p>GTFS and GTFS-Realtime data for subways and buses. Many routing apps in the city are built on these feeds.</p>
+        <span class="card__meta">Metropolitan Transportation Authority</span>
+      </li>
+      <li class="card" data-line="maps" data-tags="trees map parks census leaflet">
+        <span class="bullet bullet--sm" style="--line: var(--c-maps)">M</span>
+        <h3>NYC Street Tree Map</h3>
+        <p>An interactive map of every street tree from the citywide tree census, with species and benefits for each tree.</p>
+        <span class="card__meta">NYC Parks</span>
+      </li>
+      <li class="card" data-line="transit" data-tags="bike share citibike trips data">
+        <span class="bullet bullet--sm" style="--line: var(--c-transit)">T</span>
+        <h3>Citi Bike System Data</h3>
+        <p>Open trip histories and live station feeds behind many bike-share visualizations and rebalancing models.</p>
+        <span class="card__meta">Citi Bike</span>
+      </li>
+      <li class="card" data-line="maps" data-tags="open data portal datasets gis maps">
+        <span class="bullet bullet--sm" style="--line: var(--c-maps)">M</span>
+        <h3>NYC Open Data</h3>
+        <p>The city's open data portal. Thousands of datasets, many of them geospatial and ready to map.</p>
+        <span class="card__meta">City of New York</span>
+      </li>
+    </ul>
+    <p class="cards__empty" data-empty hidden>No stops match. Try another search, or <a href="#submit">add the project yourself</a>.</p>
+  </section>
+
+  <section id="submit" class="submit" aria-labelledby="submit-title">
+    <div class="submit__inner">
+      <h2 id="submit-title">Built something for the city?</h2>
+      <p>Add it to the directory. Open source, civic, academic and commercial projects are all welcome.</p>
+      <a class="btn" href="mailto:hello@nycurbantech.org?subject=Project%20submission">Submit a project →</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>NYC Urban Tech</span>
+    <span>Manhattan · Brooklyn · Queens · The Bronx · Staten Island</span>
+  </footer>
+</div>
