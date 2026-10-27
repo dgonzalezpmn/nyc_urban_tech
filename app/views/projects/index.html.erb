@@ -1,11 +1,10 @@
-<% content_for :title, "Directory — NYC Urban Tech" %>
+<% content_for :title, "NYC Urban Tech - Projects" %>
 <% content_for :head, render("shared/fonts") %>
 
 <div class="directory">
   <%= render "shared/masthead" %>
 
   <header class="directory__head">
-    <p class="eyebrow">Directory · <%= pluralize(@projects.size, "project") %></p>
     <h1>All projects</h1>
     <p class="directory__lede">Every urban tech project in the directory, from city agency tools to community-built networks.</p>
   </header>

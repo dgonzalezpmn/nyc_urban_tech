@@ -4,7 +4,7 @@
     <span>NYC Urban Tech</span>
   </a>
   <nav class="masthead__nav" aria-label="Primary">
-    <%= link_to "Directory", projects_path, aria: { current: current_page?(projects_path) ? "page" : nil } %>
+    <%= link_to "Projects", projects_path, aria: { current: current_page?(projects_path) ? "page" : nil } %>
     <%= link_to "Submit a project", root_path(anchor: "submit"), class: "masthead__cta" %>
   </nav>
 </header>
