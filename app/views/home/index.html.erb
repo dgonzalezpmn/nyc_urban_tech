@@ -50,8 +50,8 @@
   <section id="featured" class="featured" aria-labelledby="featured-title">
     <div class="section-head">
       <h2 id="featured-title">Projects</h2>
-      <p>
-        A few projects to start with.
+      <p class="featured__more">
+        <%= link_to "Browse All →", projects_path %>
         <button type="button" class="link-btn" hidden data-clear>Clear search</button>
       </p>
     </div>
@@ -89,7 +89,6 @@
       </li>
     </ul>
     <p class="cards__empty" data-empty hidden>No projects match. Try another search, or <a href="#submit">add the project yourself</a>.</p>
-    <p class="featured__more"><%= link_to "Browse the full directory →", projects_path %></p>
   </section>
 
   <section id="submit" class="submit" aria-labelledby="submit-title">
