@@ -57,6 +57,14 @@
     </div>
 
     <ul class="cards" data-cards>
+      <% @projects.each do |project| %>
+        <li class="card" data-tags="zoning land use map planning lots">
+          <h3><%= project[:title] %></h3>
+          <p><%= project[:description] %></p>
+          <span class="card__meta">NYC Dept. of City Planning</span>
+        </li>
+      <% end %>
+
       <li class="card" data-tags="zoning land use map planning lots">
         <h3>ZoLa</h3>
         <p>NYC Planning's Zoning &amp; Land Use map. Look up zoning districts and lot details for any parcel in the city.</p>

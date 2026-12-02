@@ -5,6 +5,6 @@
   </a>
   <nav class="masthead__nav" aria-label="Primary">
     <%= link_to "Projects", projects_path, aria: { current: current_page?(projects_path) ? "page" : nil } %>
-    <%= link_to "Submit a project", root_path(anchor: "submit"), class: "masthead__cta" %>
+    <%= link_to "Submit a project", "https://github.com/dgonzdev/nyc_urban_tech", class: "masthead__cta", target: "_blank", rel: "noopener" %>
   </nav>
 </header>
