@@ -338,7 +338,19 @@ body {
   font-size: 1.45rem;
   letter-spacing: -0.005em;
 }
-.card p { margin: 0; color: #c9c4b6; line-height: 1.5; flex: 1; }
+/* Descriptions come from the CSV and can be any length: show at most three lines. */
+.card p {
+  margin: 0;
+  color: #c9c4b6;
+  line-height: 1.5;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
 .card__meta {
   font-family: var(--f-mono);
   font-size: 0.72rem;
