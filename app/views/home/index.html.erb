@@ -61,7 +61,7 @@
         <li class="card" data-tags="zoning land use map planning lots">
           <h3><%= project[:title] %></h3>
           <p><%= project[:description] %></p>
-          <span class="card__meta">NYC Dept. of City Planning</span>
+          <span class="card__meta"><%= Organization.find_by(identifier: project[:organization_identifier])[:name] %></span>
         </li>
       <% end %>
     </ul>
